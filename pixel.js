@@ -5,7 +5,9 @@
    no image files and nothing to download.
 
    This file runs in two places: the popup (document + canvas) and the background service
-   worker (OffscreenCanvas only), which uses it to draw the picture on notifications. */
+   worker (OffscreenCanvas only), which uses it to draw the picture on notifications. 
+   
+   These comments are added for the easy understanding of the code and for reference purposes.*/
 (function (root) {
   "use strict";
 
@@ -56,8 +58,7 @@
   }
 
   // ----------------------------------------------------------------- icons
-  // 9 x 9 grids, one colour. They are used as CSS masks, so they take on the text colour of
-  // wherever they sit and follow every theme automatically.
+
 
   const ICONS = {
     window: ["..#####..", ".#.....#.", "#########", "#.......#", "#.#####.#", "#.......#", "#.#####.#", "#.......#", "#########"],
@@ -216,7 +217,7 @@
     return (sheetCache[key] = { url: canvas.toDataURL(), w: FW * 3, h: FH * 3 });
   }
 
-  // ---------------------------------------------------------- empty scenes
+  //  empty scenes
 
   const CUSHION = {
     spring: ["#f9bcd0", "#f4a6c0", "#d97fa0"],
@@ -258,7 +259,7 @@
     return (sceneCache[key] = { url: canvas.toDataURL(), w: W * 3, h: H * 3 });
   }
 
-  // `text` must already be safe HTML (callers pass fixed strings).
+ 
   function emptyHTML(kind, text, season) {
     const sc = sceneURL(kind, season);
     const extra = kind === "nap"
@@ -272,7 +273,7 @@
     </div>`;
   }
 
-  // ---------------------------------------------------------- notifications
+  //  notifications
 
   const NOTE_BG = {
     spring: { sky: ["#b3e3f4", "#d9f0e8"], ground: "#a6d99f", dots: ["#ffc2d8", "#ffffff", "#ff9ec0"] },
@@ -303,7 +304,7 @@
     return canvasToURL(canvas);
   }
 
-  // The TidyStack app icon (green rounded square with a stack of tabs), as ImageData for chrome.action.setIcon.
+  // The TidyStack app icon , as ImageData for chrome.action.setIcon.
   function appIconData(size) {
     const { ctx } = mk(size, size);
     const u = size / 128;

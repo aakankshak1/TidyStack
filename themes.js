@@ -19,7 +19,7 @@
     { id: "dark", label: "Dark" }
   ];
 
-  // ---------------------------------------------------------------- utils
+  //  utils
 
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
   const bayer = (x, y) => BAYER[((y & 3) << 2) + (x & 3)];
@@ -65,7 +65,7 @@
     }
   }
 
-  // ------------------------------------------------------- drawing primitives
+  //  drawing primitives
 
   // Vertical gradient between palette colours, dithered with an ordered (Bayer) pattern.
   function sky(ctx, x0, x1, h, cols) {
@@ -258,7 +258,7 @@
     return { url: canvas.toDataURL(), w, h, n: 1 };
   }
 
-  // ---------------------------------------------------------------- sprites
+  // sprites
 
   function paint(ctx, rows, pal, ox, oy) {
     for (let j = 0; j < rows.length; j++) {
@@ -361,7 +361,7 @@
     });
   }
 
-  // -------------------------------------------------------------- DOM helpers
+  // DOM helpers
 
   function sprEl(s, cls) {
     const e = document.createElement("i");
@@ -418,7 +418,7 @@
     layer.appendChild(e);
   }
 
-  // ------------------------------------------------------------------ toolkit
+  // toolkit
 
   let host = null;
   let layers = [];
@@ -455,7 +455,7 @@
     }
   };
 
-  // ------------------------------------------------------------------- scenes
+  //  scenes
 
   function spring() {
     const r = rng(7);
@@ -751,7 +751,7 @@
 
   const BUILD = { spring, summer, autumn, winter };
 
-  // ------------------------------------------------------------------ parallax
+  // parallax
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
@@ -786,7 +786,7 @@
     nudge(Math.sin(t * 0.45) * 0.5, Math.sin(t * 0.3) * 0.25);
   }, 120);
 
-  // --------------------------------------------------------------------- thumbs
+  //  thumbs
 
   const THUMBS = {
     spring: { sky: ["#8ed4f2", "#d9f0e8"], far: ["#bfe6ae", "#a6d99f"], gr: ["#a6e38a", "#62bb5e"], deco: (c) => { dot(c, 7, 17, "#ff7aa8"); dot(c, 13, 18, "#ffffff"); dot(c, 24, 17, "#ffd23f"); dot(c, 29, 18, "#b79cff"); dot(c, 22, 6, "#ffc2d8"); dot(c, 10, 9, "#ffc2d8"); } },
@@ -816,7 +816,7 @@
     return (thumbCache[id] = canvas.toDataURL());
   }
 
-  // ------------------------------------------------------------------ public API
+  //  public API
 
   let current = null;
   const BORN = performance.now();

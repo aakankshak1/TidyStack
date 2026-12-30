@@ -1,11 +1,5 @@
 /* TidyStack companion: Pip, the little character who lives in the header.
-
-   Pip reacts to how your tabs are doing, celebrates when you tidy up, and speaks in short,
-   rare speech bubbles. This file also holds the "feel" of the whole popup: the pixel bursts,
-   the archive flight, and the optional seasonal sound effects (muted by default, synthesised
-   with Web Audio, so there are no audio files and nothing is ever downloaded).
-
-   Plain JS, loaded after pixel.js and themes.js and before popup.js. */
+ */
 (function () {
   "use strict";
 
@@ -21,7 +15,7 @@
   const season = () => P.seasonOf(T.current());
   const palette = () => T.fx(T.current());
 
-  // ------------------------------------------------------------------ sound
+  //sound
 
   const Sfx = (() => {
     let ctx = null;
@@ -90,7 +84,7 @@
     };
   })();
 
-  // -------------------------------------------------------------- particles
+  // particles
 
   const layer = document.createElement("div");
   layer.id = "fxLayer";
@@ -238,7 +232,7 @@
     return wait(260);
   }
 
-  // ------------------------------------------------------------------ Pip
+  // Pip
 
   const LINES = {
     greet: {
@@ -385,7 +379,7 @@
     if (s.sound !== undefined) Sfx.enable(!!s.sound);
   }
 
-  // ---------------------------------------------------------- global feel
+  //  global feel
 
   // Every button, tab and swatch gets the same soft tick.
   document.addEventListener("click", (e) => {

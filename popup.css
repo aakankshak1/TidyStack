@@ -137,7 +137,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  /* Keep the scenery, drop the movement. */
+ 
   .scene .fall, .scene .mote, .scene .twinkle { display: none; }
 }
 
@@ -545,11 +545,7 @@ html.seasonal .title {
 
 .spacer { height: 0; }
 
-/* =========================================================================
-   Seasonal themes -- pixel UI details.
-   Crisp 2px borders, stepped (notched) corners, hard bevels. Light / Dark
-   don't get any of this and keep their original soft look.
-   ========================================================================= */
+
 
 html.seasonal {
   --pixel-clip: polygon(
@@ -613,7 +609,7 @@ html.seasonal .tab-row,
 html.seasonal .dup-card,
 html.seasonal .search-input { transition-property: background-color, border-color, opacity, transform; }
 
-/* Favicon tiles: every site icon sits on a small tile, so white or black logos never disappear. */
+
 img.fav {
   width: 22px; height: 22px; padding: 3px;
   flex-shrink: 0;

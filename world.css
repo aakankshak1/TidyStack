@@ -7,7 +7,7 @@
   --t-fast: 120ms;
 }
 
-/* Seasons move in chunky steps, like frames of an old game. Light and Dark stay smooth. */
+/* Seasons move in steps, like frames of an old game. Light and Dark stay smooth. */
 html.seasonal {
   --ease: steps(2, end);
 }
@@ -28,7 +28,7 @@ html.seasonal {
 .field-label { display: inline-flex; align-items: center; gap: 7px; }
 .field-label .pix { color: rgb(var(--accent)); }
 
-/* --- Tab bar --- */
+/* Tab bar */
 
 .tabs-nav { padding: 0 8px; }
 .tab-btn {
@@ -58,7 +58,7 @@ html.seasonal {
   100% { transform: translateY(0); }
 }
 
-/* --- Panels slide in --- */
+/*  Panels slide in  */
 
 .panel.panel-in { animation: panelIn 260ms steps(5) 1; }
 @keyframes panelIn {
@@ -66,7 +66,7 @@ html.seasonal {
   to { opacity: 1; transform: none; }
 }
 
-/* --- Buttons: one lift, one press, everywhere --- */
+/* Buttons: one lift, one press, everywhere */
 
 .btn, .theme-swatch, .btn-link {
   transition-property: transform, background-color, border-color, color, box-shadow;
@@ -92,7 +92,7 @@ html.seasonal .btn:hover:not(:disabled) { transform: translateY(-2px); }
 .tab-row:focus-within .tab-row-actions { opacity: 1; }
 .tab-row.launched { opacity: 0; transition: opacity 120ms steps(2); }
 
-/* --- Toggles squish and sparkle --- */
+/* Toggles squish and sparkle  */
 
 .switch .track.pop .thumb { animation: thumbPop 260ms steps(4) 1; }
 @keyframes thumbPop {
@@ -101,7 +101,7 @@ html.seasonal .btn:hover:not(:disabled) { transform: translateY(-2px); }
   100% { scale: 1 1; }
 }
 
-/* --- Toast: a message from the pixel world --- */
+/* Toast: a message from the pixel world  */
 
 .undo-toast { gap: 10px; z-index: 40; }
 .undo-toast span { flex: 1; }
@@ -125,7 +125,7 @@ html.seasonal .btn:hover:not(:disabled) { transform: translateY(-2px); }
 }
 @keyframes toastOut { to { transform: translateY(16px); opacity: 0; } }
 
-/* --- Season-change wipe and celebration glow (header only) --- */
+/*  Season-change wipe and celebration glow (header only)  */
 
 .wipe {
   position: absolute;
@@ -139,7 +139,7 @@ html.seasonal .btn:hover:not(:disabled) { transform: translateY(-2px); }
 html.seasonal .scene { transition: filter 260ms ease-out; }
 html.seasonal .scene.celebrate { filter: brightness(1.1) saturate(1.35); }
 
-/* --- Pip --- */
+/* Pip */
 
 .critter {
   position: absolute;
@@ -225,7 +225,7 @@ html:not(.seasonal) .critter { right: 14px; bottom: -2px; }
   to { transform: none; opacity: 1; }
 }
 
-/* --- Particles and the archive flight --- */
+/* Particles and the archive flight */
 
 #fxLayer {
   position: fixed;
@@ -251,7 +251,7 @@ html:not(.seasonal) .critter { right: 14px; bottom: -2px; }
 .fly-card i { display: block; height: 4px; flex: 1; background: rgb(var(--border)); }
 .fly-card i.s { flex: 0.5; background: rgb(var(--accent-soft)); }
 
-/* --- Empty-state scenes --- */
+/* Empty-state scenes */
 
 .empty-scene { display: flex; flex-direction: column; align-items: center; padding: 14px 16px 10px; }
 .es-art {
@@ -296,7 +296,7 @@ html:not(.seasonal) .critter { right: 14px; bottom: -2px; }
 .tw.t3 { left: 6px; top: 50px; animation-delay: 1s; }
 @keyframes twk { 0% { opacity: 1; } 50% { opacity: 0.15; } }
 
-/* --- Animated theme previews --- */
+/* Animated theme previews */
 
 .theme-swatch .thumb-wrap { position: relative; display: block; overflow: hidden; }
 .theme-swatch .prev { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -354,12 +354,12 @@ html:not(.seasonal) .critter { right: 14px; bottom: -2px; }
 .theme-swatch:hover { transform: translateY(-2px); }
 html.seasonal .theme-swatch:hover { transform: translateY(-2px); }
 
-/* --- Pixel companion switched off: Pip disappears everywhere --- */
+/* Pixel companion switched off */
 html.no-pip .critter,
 html.no-pip .t-pip,
 html.no-pip .bubble { display: none !important; }
 
-/* --- Title: just the letters, no box --- */
+/*  Title */
 html.seasonal .title,
 html .title {
   background: none;

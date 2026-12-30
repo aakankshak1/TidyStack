@@ -1,4 +1,4 @@
-// ---- TidyStack popup (plain JS, no build step) ----
+//  TidyStack popup (plain JS, no build step) 
 
 // Every call to the background worker goes through here, so a failed request becomes
 // a normal { ok: false } answer instead of a crashed panel.
@@ -79,14 +79,14 @@ const emptyScene = (kind, text) =>
 
 let appSettings = null;
 
-// --- Theme -----------------------------------------------------------------
+// Theme 
 
 // themes.js owns the palettes and the pixel scenes. Spring is the default.
 function applyTheme(theme) {
   return window.TidyThemes.apply(theme);
 }
 
-// --- Tab row builder ---------------------------------------------------------
+// Tab row builder 
 
 function buildTabRow({ title, url, meta, idleMs, onOpen, actions }) {
   const row = document.createElement("div");
@@ -136,7 +136,7 @@ function buildTabRow({ title, url, meta, idleMs, onOpen, actions }) {
 const errorState = (text = "Something went wrong. Close and reopen TidyStack to try again.") =>
   `<p class="empty-state">${escapeHtml(text)}</p>`;
 
-// --- Tab count ---------------------------------------------------------------
+//  Tab count 
 
 function renderFan(stats) {
   const el = document.getElementById("fanRow");
@@ -158,7 +158,7 @@ function renderFan(stats) {
   `;
 }
 
-// --- Toast (a little message from Pip, with optional Undo) ----------------------
+// Toast (a little message from Pip, with optional Undo) 
 
 let toastTimeout = null;
 let toastHideTimer = null;
@@ -208,7 +208,7 @@ document.getElementById("undoBtn").addEventListener("click", async () => {
   renderActivePanel();
 });
 
-// --- Header refresh -----------------------------------------------------------
+//  Header refresh 
 
 async function refreshHeader() {
   const stats = await send({ type: "GET_GUILT_STATS" });
@@ -217,7 +217,7 @@ async function refreshHeader() {
   return stats;
 }
 
-// --- Overview panel ------------------------------------------------------------
+//Overview panel 
 
 async function renderOverviewPanel() {
   const root = document.querySelector('[data-panel="overview"]');
@@ -361,7 +361,7 @@ async function renderOverviewPanel() {
   }
 }
 
-// --- Duplicates panel ------------------------------------------------------------
+//  Duplicates panel 
 
 async function renderDuplicatesPanel() {
   const root = document.querySelector('[data-panel="duplicates"]');
@@ -419,7 +419,7 @@ async function renderDuplicatesPanel() {
   }
 }
 
-// --- Graveyard panel ------------------------------------------------------------
+//  Graveyard panel 
 
 async function renderGraveyardPanel(query) {
   const root = document.querySelector('[data-panel="graveyard"]');
@@ -540,7 +540,7 @@ async function renderGraveyardPanel(query) {
   }
 }
 
-// --- Settings panel ------------------------------------------------------------
+// Settings panel
 
 const PREVIEW_THEMES = ["spring", "summer", "autumn", "winter"];
 
@@ -702,7 +702,7 @@ async function renderSettingsPanel() {
   });
 }
 
-// --- Tab switching ------------------------------------------------------------
+// Tab switching 
 
 const panelRenderers = {
   overview: renderOverviewPanel,
@@ -739,7 +739,7 @@ document.getElementById("tabsNav").addEventListener("click", (e) => {
   renderActivePanel();
 });
 
-// --- Init -----------------------------------------------------------------------
+// Init 
 
 (async function init() {
   if (window.TidyPixel) window.TidyPixel.hydrate(document);

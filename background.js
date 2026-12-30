@@ -1,4 +1,4 @@
-// ---- TidyStack background service worker (plain JS, no build step) ----
+// ---- TidyStack background service worker  ----
 "use strict";
 
 // pixel.js draws Pip's picture for notifications (OffscreenCanvas, no files). It is optional polish:
@@ -21,8 +21,7 @@ const UNDO_KEY = "tidyStackUndoStack";
 const NUDGE_KEY = "tidyStackNudge";
 const ACTIVE_BY_WINDOW_KEY = "tidyStackActiveByWindow";
 
-// Before the rename, data was saved under the old product's name. These are the only places the
-// old name still appears: they let existing settings and archived tabs carry over once.
+
 const LEGACY_KEYS = { tabTamerSettings: SETTINGS_KEY, tabTamerGraveyard: GRAVEYARD_KEY };
 const LEGACY_TEMPORARY_KEYS = ["tabTamerActivity", "tabTamerUndoStack"];
 
@@ -99,7 +98,7 @@ function normalizeDomains(input) {
   return [...out];
 }
 
-// --- Settings -------------------------------------------------------------
+//  Settings 
 
 function sanitizeSettings(raw) {
   const s = { ...DEFAULT_SETTINGS, ...(raw && typeof raw === "object" ? raw : {}) };
@@ -123,7 +122,7 @@ async function getSettings() {
     const data = await chrome.storage.local.get(SETTINGS_KEY);
     const stored = data[SETTINGS_KEY];
     const merged = stored && typeof stored === "object" ? { ...stored } : {};
-    // Migrate from the older single-unit "staleDays" field, if present.
+
     if (merged.staleDays != null && merged.staleAmount == null) {
       merged.staleAmount = merged.staleDays;
       merged.staleUnit = "days";
@@ -142,7 +141,7 @@ async function setSettings(raw) {
   return clean;
 }
 
-// --- Activity tracking ------------------------------------------------------
+// Activity tracking 
 // Tab ids only live as long as the browser session, so records for closed tabs are
 // pruned and any open tab without a record is given one the first time we see it.
 
@@ -198,7 +197,7 @@ function pruneClosedTabs() {
   });
 }
 
-// Gives every open tab a record (used on install and browser start).
+// Gives every open tab a record 
 function seedAllTabs() {
   return withLock("activity", async () => {
     const map = await getActivityMap();
@@ -212,7 +211,7 @@ function seedAllTabs() {
   });
 }
 
-// --- URL helpers ---------------------------------------------------------------
+// URL helpers 
 
 const SECOND_LEVEL = new Set(["co", "com", "org", "net", "gov", "edu", "ac"]);
 
@@ -261,7 +260,7 @@ function isEligibleUrl(url) {
 }
 const isRestorableUrl = isEligibleUrl;
 
-// --- Tab report ------------------------------------------------------------------
+// Tab report 
 
 async function getTabReport(settingsOverride) {
   const settings = settingsOverride ?? (await getSettings());
@@ -295,7 +294,7 @@ async function getTabReport(settingsOverride) {
 
   const tabs = eligible.map((t) => {
     const record = map[String(t.id)];
-    const inUse = !!t.active || !!t.audible; // what you're looking at or listening to is never idle
+    const inUse = !!t.active || !!t.audible; 
     const lastActive = inUse ? now : record?.lastActive ?? now;
     const host = hostOf(t.url);
     const isException = exceptions.some((d) => host === d || host.endsWith("." + d));
@@ -338,7 +337,7 @@ async function getGuiltStats() {
   return { total: tabs.length, stale, duplicates, neverRevisited };
 }
 
-// --- Duplicates -------------------------------------------------------------
+// Duplicates 
 
 async function findDuplicates() {
   const { tabs } = await getTabReport();
@@ -369,9 +368,7 @@ function resolveDuplicateGroups(groups, keep) {
   return toClose;
 }
 
-// --- Graveyard (archive, never silently delete) ---------------------------------
-// Reads throw on failure on purpose: if we can't read the graveyard we must not write
-// over it with a partial list.
+// Graveyard 
 
 async function getGraveyardAll() {
   await migrated;
@@ -396,7 +393,7 @@ async function archiveTabs(tabs, reason = "manual") {
     reason: clip(reason, 30)
   }));
 
-  // Save first. If saving fails this throws and the tabs stay open -- nothing is lost.
+  // Saving first. If saving fails this throws and the tabs stay open (nothing lost).
   await withLock("graveyard", async () => {
     const all = await getGraveyardAll();
     await saveGraveyardAll([...entries, ...all]);
@@ -453,7 +450,7 @@ function clearGraveyard() {
   });
 }
 
-// --- Undo (session-scoped: clears on browser restart, on purpose) -----------
+//  Undo (session-scoped: clears on browser restart, on purpose) 
 
 const undoStore = chrome.storage.session ?? chrome.storage.local;
 
@@ -510,12 +507,12 @@ function undoLast() {
   });
 }
 
-// --- Grouping (per-window, never merges windows) -----------------------------
+// Grouping (per-window, never merges windows) 
 
 const GROUP_COLORS = ["blue", "cyan", "green", "yellow", "orange", "red", "pink", "purple"];
 
-// Only tabs that aren't in a group yet are moved, so groups you made yourself are never pulled apart.
-// `record: false` is for the automatic run, which must not fill up your Undo list on its own.
+// Only tabs that aren't in a group yet are moved, so groups made are never pulled apart.
+// `record: false` is for the automatic run, which must not fill up the Undo list on its own.
 async function groupTabsByTopic({ record = true } = {}) {
   const { tabs } = await getTabReport();
 
@@ -598,10 +595,8 @@ async function ungroupAllTabs() {
   return groups.length;
 }
 
-// --- Notifications ------------------------------------------------------------
+// Notifications (nudges)
 
-// Playful notifications are messages from Pip, the tab companion, with Pip's picture in the
-// current season. Plain ones stay short and use the normal icon.
 const THRESHOLD_LINES = {
   any: [
     (n) => `${n} tabs are open and I'm getting a bit dizzy. Tidy a few?`,
@@ -683,9 +678,10 @@ async function countEligibleTabs() {
   return tabs.filter((t) => t.id != null && !t.incognito && isEligibleUrl(t.url)).length;
 }
 
-// Nudges once when you cross your limit, then at most every few hours while you stay over it.
+
 // Dropping back under the limit resets it, so the next crossing nudges again. The "already nudged"
 // note is only saved when Chrome really accepted the notification, so a failed one is retried.
+
 function checkNudge(settingsOverride, { reset = false } = {}) {
   return withLock("nudge", async () => {
     const settings = settingsOverride ?? (await getSettings());
@@ -708,6 +704,7 @@ function checkNudge(settingsOverride, { reset = false } = {}) {
 // Many tabs can open or finish loading at once (restoring a session, opening a bookmark folder).
 // This waits for things to settle and then does one check, instead of one per tab. A brand-new tab
 // has no address yet, so checking the moment it's created would also miss it.
+
 let nudgeTimer = null;
 function scheduleNudgeCheck(delayMs = 3000) {
   clearTimeout(nudgeTimer);
@@ -717,7 +714,7 @@ function scheduleNudgeCheck(delayMs = 3000) {
   }, delayMs);
 }
 
-// --- Periodic work --------------------------------------------------------------
+// Periodic work 
 
 async function runPeriodicCheck() {
   await pruneClosedTabs();
@@ -753,7 +750,7 @@ async function ensureAlarm() {
   }
 }
 
-// --- Event wiring --------------------------------------------------------------
+// Event wiring 
 
 const quiet = (p) => p.catch((e) => console.warn("TidyStack:", e));
 
@@ -812,7 +809,7 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "periodicCheck") quiet(runPeriodicCheck());
 });
 
-// --- Message router --------------------------------------------------------------
+// Message router
 
 async function handleMessage(msg) {
   switch (msg.type) {
@@ -897,7 +894,7 @@ async function handleMessage(msg) {
     case "SET_SETTINGS": {
       const before = await getSettings();
       const clean = await setSettings(msg.settings);
-      // A new limit starts fresh: if you're already past it, you're nudged straight away.
+      // A new limit starts fresh and if you're already past it, you're nudged straight away.
       quiet(checkNudge(clean, { reset: clean.threshold !== before.threshold }));
       return { ok: true, settings: clean };
     }
